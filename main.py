@@ -49,9 +49,19 @@ class Vehicle:
         else:
             self.__rental_price = price
 
+class ElectricCar(Vehicle):
+    def __init__(self, vehicle_id, model, battery_percentage, seating_capacity):
+        super().__init__(vehicle_id, model, battery_percentage)
+        self.seating_capacity = seating_capacity
+
+class ElectricScooter(Vehicle):
+    def __init__(self, vehicle_id, model, battery_percentage, max_speed_limit):
+        super().__init__(vehicle_id, model, battery_percentage)
+        self.max_speed_limit = max_speed_limit
+
 # Main driver program
 app = EcoRideMain()
-vehicle1 = Vehicle("V001", "EcoBike", 185)
+vehicle1 = Vehicle("V001", "EcoBike", 25)
 print(f"Vehicle ID: {vehicle1.vehicle_id}, Model: {vehicle1.model}, Battery: {vehicle1.battery_percentage}%")
 
 #Maintenance status and rental price updates
@@ -59,3 +69,9 @@ print(f"Vehicle ID: {vehicle1.vehicle_id}, Model: {vehicle1.model}, Battery: {ve
 print(f"Vehicle Maintenance Status: {vehicle1.get_maintenance_status()}")
 vehicle1.set_rental_price(25.0)
 print(f"Vehicle Rental Price: {vehicle1.get_rental_price():.2f}")
+
+electric_car = ElectricCar("V002", "RangeCar", 85, 5)
+print(f"Electric car id: {electric_car.vehicle_id}, Model: {electric_car.model}, Battery: {electric_car.battery_percentage}, Seating capacity: {electric_car.seating_capacity}")
+
+electric_scooter = ElectricScooter("V003", "SpeedScooter", 90, 50)
+print(f"Electric scooter id: {electric_scooter.vehicle_id}, Model: {electric_scooter.model}, Battery: {electric_scooter.battery_percentage}, Max speed limit: {electric_scooter.max_speed_limit} km/h")
