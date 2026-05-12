@@ -1,8 +1,9 @@
+from abc import ABC, abstractmethod
 class EcoRideMain:
     def __init__(self):
         print("Welcome to Eco-Ride Urban Mobility System!")
 
-class Vehicle:
+class Vehicle(ABC):
     def __init__(self, vehicle_id, model, battery_percentage):
         self.vehicle_id = vehicle_id
         self.model = model
@@ -48,30 +49,53 @@ class Vehicle:
             print("Error: You have entered negative rental price. Rental price cannot be negative, hence set to 0.0")
         else:
             self.__rental_price = price
+    
+    @abstractmethod
+    def calculate_trip_cost(self, distance):
+        return self.__rental_price + 1 * distance
 
 class ElectricCar(Vehicle):
     def __init__(self, vehicle_id, model, battery_percentage, seating_capacity):
         super().__init__(vehicle_id, model, battery_percentage)
         self.seating_capacity = seating_capacity
+    
+    def calculate_trip_cost(self, distance):
+        return 5 + 0.5 * distance
 
 class ElectricScooter(Vehicle):
     def __init__(self, vehicle_id, model, battery_percentage, max_speed_limit):
         super().__init__(vehicle_id, model, battery_percentage)
         self.max_speed_limit = max_speed_limit
 
+    def calculate_trip_cost(self, time):
+        return 1 + 0.15 * time
+    
+class GenericVehicle(Vehicle):
+    def __init__(self, vehicle_id, model, battery_percentage):
+        super().__init__(vehicle_id, model, battery_percentage)
+
+    def calculate_trip_cost(self, distance):
+        return super().calculate_trip_cost(distance)
 # Main driver program
 app = EcoRideMain()
-vehicle1 = Vehicle("V001", "EcoBike", 25)
-print(f"Vehicle ID: {vehicle1.vehicle_id}, Model: {vehicle1.model}, Battery: {vehicle1.battery_percentage}%")
 
-#Maintenance status and rental price updates
-# vehicle1.set_maintenance_status("Out of Service")
-print(f"Vehicle Maintenance Status: {vehicle1.get_maintenance_status()}")
-vehicle1.set_rental_price(25.0)
-print(f"Vehicle Rental Price: {vehicle1.get_rental_price():.2f}")
+#Testing for electric car with battery validation
+vehicle1 = ElectricCar("V001", "EcoCar", 80, 4)
+vehicle1.set_rental_price(10)
+print(f"Vehicle ID: {vehicle1.vehicle_id}, Model: {vehicle1.model}, Battery: {vehicle1.battery_percentage}%, Maintenance Status: {vehicle1.get_maintenance_status()}, Rental Price: {vehicle1.get_rental_price()}")
+trip_cost = vehicle1.calculate_trip_cost(10)
+print(f"Trip cost for 10 km: {trip_cost}")
 
-electric_car = ElectricCar("V002", "RangeCar", 85, 5)
-print(f"Electric car id: {electric_car.vehicle_id}, Model: {electric_car.model}, Battery: {electric_car.battery_percentage}, Seating capacity: {electric_car.seating_capacity}")
+#Testing for electric scooter with battery validation
+vehicle2 = ElectricScooter("S001", "EcoScooter", 60, 25)
+vehicle2.set_rental_price(5)
+print(f"Vehicle ID: {vehicle2.vehicle_id}, Model: {vehicle2.model}, Battery: {vehicle2.battery_percentage}%, Maintenance Status: {vehicle2.get_maintenance_status()}, Rental Price: {vehicle2.get_rental_price()}")
+trip_cost = vehicle2.calculate_trip_cost(30)
+print(f"Trip cost for 30 minutes: {trip_cost}")
 
-electric_scooter = ElectricScooter("V003", "SpeedScooter", 90, 50)
-print(f"Electric scooter id: {electric_scooter.vehicle_id}, Model: {electric_scooter.model}, Battery: {electric_scooter.battery_percentage}, Max speed limit: {electric_scooter.max_speed_limit} km/h")
+#Testing for a generic vehicle
+vehicle3 = GenericVehicle("G001", "PetrolCar", 10)
+vehicle3.set_rental_price(30)
+print(f"Vehicle ID: {vehicle3.vehicle_id}, Model: {vehicle3.model}, Battery: {vehicle3.battery_percentage}, Maintenance Status: {vehicle3.get_maintenance_status()}, Rental Price: {vehicle3.get_rental_price()}")
+trip_cost = vehicle3.calculate_trip_cost(100)
+print(f"Trip cost for 100 km: {trip_cost}")
